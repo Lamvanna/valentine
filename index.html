@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Will You Be My Madam Jii?</title>
+    <title>Em Có Muốn Làm Người Yêu Anh Không?</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -45,34 +45,76 @@
         .cute-shadow {
             text-shadow: 2px 2px 4px rgba(255, 192, 203, 0.5);
         }
+
+        /* Responsive cho mobile */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem !important;
+                padding: 0 1rem;
+            }
+            
+            .sticker {
+                width: 200px;
+                margin-bottom: 1.5rem;
+            }
+            
+            button {
+                font-size: 1rem !important;
+                padding: 0.75rem 2rem !important;
+            }
+            
+            .bg-white\/40 {
+                padding: 2rem 1.5rem !important;
+                margin: 1rem;
+            }
+            
+            .gap-6 {
+                gap: 1rem !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem !important;
+            }
+            
+            .sticker {
+                width: 150px;
+            }
+            
+            button {
+                font-size: 0.875rem !important;
+                padding: 0.625rem 1.5rem !important;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen bg-gradient-to-br from-pink-50 via-rose-100 to-purple-100 flex flex-col items-center justify-center overflow-hidden">
     <!-- Main Content Container -->
     <div class="text-center z-10 bg-white/40 backdrop-blur-sm p-12 rounded-3xl shadow-xl border-2 border-pink-200">
-        <!-- Proposal Text -->
+        <!-- Câu Hỏi Cầu Hôn -->
         <h1 class="text-5xl font-bold text-pink-400 mb-8 cute-shadow animate-pulse">
-            Can you be my Madam Jii??
+            Em có muốn làm người yêu anh không??
         </h1>
         
-        <!-- Sticker -->
-        <img src="download.jpg" alt="Sticker" class="sticker mb-10">
+        <!-- Hình Ảnh -->
+        <img src="download.jpg" alt="Hình ảnh" class="sticker mb-10">
         
-        <!-- Buttons Container -->
+        <!-- Các Nút Chọn -->
         <div class="flex justify-center items-center gap-6">
             <button id="yesBtn" 
                 class="btn-hover bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-bold py-4 px-10 rounded-full shadow-lg transition-all text-xl">
-                Yes
+                Có
             </button>
             <button id="noBtn" 
                 class="btn-hover bg-gradient-to-r from-purple-400 to-pink-400 hover:from-purple-500 hover:to-pink-500 text-white font-bold py-4 px-10 rounded-full shadow-lg transition-all text-xl">
-                No
+                Không
             </button>
         </div>
     </div>
 
     <script>
-        // Function to create falling elements
+        // Hàm tạo các phần tử rơi
         function createFallingElement(type) {
             const element = document.createElement('div');
             element.className = type === 'heart' ? 'heart' : 'rose';
@@ -81,15 +123,15 @@
             element.style.animationDuration = (Math.random() * 3 + 2) + 's';
             document.body.appendChild(element);
             
-            // Remove element after animation
+            // Xóa phần tử sau khi hoàn thành hiệu ứng
             element.addEventListener('animationend', () => element.remove());
         }
         
-        // Create falling hearts and roses periodically
-        setInterval(() => createFallingElement('heart'), 100); // Decreased interval for more hearts
-        setInterval(() => createFallingElement('rose'), 200); // Decreased interval for more roses
+        // Tạo trái tim và hoa hồng rơi định kỳ
+        setInterval(() => createFallingElement('heart'), 100); // Giảm khoảng thời gian để có nhiều trái tim hơn
+        setInterval(() => createFallingElement('rose'), 200); // Giảm khoảng thời gian để có nhiều hoa hồng hơn
         
-        // Button handling
+        // Xử lý sự kiện nút bấm
         const yesBtn = document.getElementById('yesBtn');
         const noBtn = document.getElementById('noBtn');
         let scale = 1;
@@ -99,7 +141,7 @@
             
             yesBtn.style.transform = `scale(${scale})`;
             
-            // Shake animation for No button
+            // Hiệu ứng rung cho nút Không
             gsap.to(noBtn, {
                 x: "+=10",
                 duration: 0.1,
@@ -109,7 +151,7 @@
         });
         
         yesBtn.addEventListener('click', () => {
-            // Celebration animation
+            // Hiệu ứng ăn mừng
             gsap.to('.sticker', {
                 scale: 2,
                 duration: 0.5,
@@ -117,7 +159,7 @@
                 repeat: 1
             });
             
-            // Create burst of hearts
+            // Tạo chuỗi trái tim bùng nổ
             for(let i = 0; i < 20; i++) {
                 setTimeout(() => createFallingElement('heart'), i * 50);
             }
@@ -126,7 +168,7 @@
     
 
     yesBtn.addEventListener('click', () => {
-        // Smooth transition effect
+        // Hiệu ứng chuyển trang mượt mà
         gsap.to('body', {
             opacity: 0,
             duration: 1,

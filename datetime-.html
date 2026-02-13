@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For My Love ❤️</title>
+    <title>Dành Cho Người Anh Yêu ❤️</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -54,75 +54,147 @@
             transform: scale(1.1);
         }
         .sticker {
-            width: 300px; /* Increased size */
+            width: 300px; /* Tăng kích thước */
             height: auto;
             display: block;
-            margin: 0 auto 2rem; /* Center the image and add bottom margin */
+            margin: 0 auto 2rem; /* Căn giữa hình ảnh và thêm khoảng cách dưới */
             transition: transform 0.3s ease;
         }
         .sticker:hover {
-            transform: scale(1.1); /* Add a hover effect to make it more attractive */
+            transform: scale(1.1); /* Thêm hiệu ứng hover để làm cho nó hấp dẫn hơn */
+        }
+
+        /* Responsive cho mobile */
+        @media (max-width: 768px) {
+            h1, h2 {
+                font-size: 1.75rem !important;
+                padding: 0 1rem;
+            }
+            
+            .sticker {
+                width: 200px;
+            }
+            
+            button {
+                font-size: 0.875rem !important;
+                padding: 0.625rem 1.5rem !important;
+            }
+            
+            .date-message {
+                font-size: 1.5rem !important;
+                padding: 0 1rem;
+            }
+            
+            .plan-button {
+                font-size: 1.25rem !important;
+                padding: 0.625rem 1.25rem !important;
+            }
+            
+            #kiss-emoji {
+                font-size: 4rem !important;
+            }
+            
+            #gift-box {
+                font-size: 4rem !important;
+            }
+            
+            input[type="date"] {
+                font-size: 0.875rem;
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            p {
+                font-size: 1.125rem !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1, h2 {
+                font-size: 1.25rem !important;
+            }
+            
+            .sticker {
+                width: 150px;
+            }
+            
+            button {
+                font-size: 0.75rem !important;
+                padding: 0.5rem 1.25rem !important;
+            }
+            
+            .date-message {
+                font-size: 1.125rem !important;
+            }
+            
+            .plan-button {
+                font-size: 1rem !important;
+            }
+            
+            p {
+                font-size: 1rem !important;
+            }
         }
     </style>
 </head>
 <body class="min-h-screen bg-pink-50 flex flex-col items-center justify-center p-4 overflow-hidden">
-    <!-- Background Hearts -->
+    <!-- Trái Tim Nền -->
     <div class="background-hearts">
         <div id="hearts-container"></div>
     </div>
 
-    <!-- Initial Proposal Page -->
+    <!-- Trang Đề Nghị Ban Đầu -->
     <div id="proposal-page" class="text-center">
-        <h1 class="text-4xl font-bold text-pink-600 mb-8">Will You Be Mine Forever? 💝</h1>
-        <!-- Sticker -->
-        <img src="./cute _____.jpg" alt="Sticker" class="sticker mb-10">
+        <h1 class="text-4xl font-bold text-pink-600 mb-8">Em có muốn là của anh mãi mãi không? 💝</h1>
+        <!-- Hình ảnh -->
+        <img src="./cute _____.jpg" alt="Hình ảnh" class="sticker mb-10">
         <div class="space-x-4">
             <button onclick="showThankYouPage()" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-8 rounded-full transform hover:scale-110 transition duration-300">
-                Yes 💖
+                Có 💖
             </button>
             <button onclick="moveButton(this)" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-8 rounded-full absolute transition-all duration-300">
-                No 😢
+                Không 😢
             </button>
         </div>
     </div>
 
-    <!-- Thank You Page (Initially Hidden) -->
+    <!-- Trang Cảm Ơn (Ẩn Ban Đầu) -->
     <div id="thank-you-page" class="text-center hidden">
-        <h2 class="text-4xl font-bold text-pink-600 mb-8 floating-heart">Thank you, my Madam Jii ❤️</h2>
+        <h2 class="text-4xl font-bold text-pink-600 mb-8 floating-heart">Cảm ơn em, người yêu của anh ❤️</h2>
         
-        <!-- Gift Box -->
+        <!-- Hộp Quà -->
         <div id="gift-box" class="gift-box mb-8" onclick="openGift()">
             <div class="text-8xl">🎁</div>
         </div>
 
-        <!-- Kiss Emoji (Initially Hidden) -->
+        <!-- Biểu Tượng Hôn (Ẩn Ban Đầu) -->
         <div id="kiss-emoji" class="hidden text-8xl floating-heart mb-8">
             😘
         </div>
 
-        <!-- Date Selection (Initially Hidden) -->
+        <!-- Chọn Ngày (Ẩn Ban Đầu) -->
         <div id="date-selection" class="hidden space-y-4">
-            <p class="text-2xl text-pink-600 mb-4">Let's go for a date! 💑</p>
+            <p class="text-2xl text-pink-600 mb-4">Chúng mình đi hẹn hò nhé! 💑</p>
             <input type="date" class="p-2 rounded-lg border-2 border-pink-300 focus:border-pink-500 outline-none" min="">
             <div>
                 <button onclick="confirmDate()" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-8 rounded-full transform hover:scale-110 transition duration-300 mt-4">
-                    Kiss (OK) 💋
+                    Hôn (OK) 💋
                 </button>
             </div>
         </div>
 
-        <!-- Date Message (Initially Hidden) -->
+        <!-- Thông Báo Ngày (Ẩn Ban Đầu) -->
         <div id="date-message" class="date-message"></div>
 
-        <!-- Plan Button (Initially Hidden) -->
-        <button id="plan-button" class="plan-button">Let's go for a plan! 🌟</button>
+        <!-- Nút Kế Hoạch (Ẩn Ban Đầu) -->
+        <button id="plan-button" class="plan-button">Chúng mình lên kế hoạch nhé! 🌟</button>
     </div>
 
     <script>
-        // Set minimum date to today
+        // Đặt ngày tối thiểu là hôm nay
         document.querySelector('input[type="date"]').min = new Date().toISOString().split('T')[0];
 
-        // Create floating hearts background
+        // Tạo nền trái tim bay
         function createHeart() {
             const heart = document.createElement('div');
             heart.innerHTML = ['❤️', '🌹', '💝', '💖', '💕'][Math.floor(Math.random() * 5)];
@@ -146,17 +218,17 @@
             };
         }
 
-        // Create hearts periodically
+        // Tạo trái tim định kỳ
         setInterval(createHeart, 300);
 
-        // Move the "No" button when hovered
+        // Di chuyển nút "Không" khi được nhấp
         function moveButton(btn) {
             const x = Math.random() * (window.innerWidth - btn.offsetWidth);
             const y = Math.random() * (window.innerHeight - btn.offsetHeight);
             btn.style.transform = `translate(${x}px, ${y}px)`;
         }
 
-        // Show thank you page
+        // Hiển thị trang cảm ơn
         function showThankYouPage() {
             gsap.to("#proposal-page", {
                 opacity: 0,
@@ -174,7 +246,7 @@
             });
         }
 
-        // Open gift animation
+        // Hiệu ứng mở quà
         function openGift() {
             const giftBox = document.getElementById("gift-box");
             const kissEmoji = document.getElementById("kiss-emoji");
@@ -206,13 +278,13 @@
             });
         }
 
-        // Confirm date selection
+        // Xác nhận ngày đã chọn
         function confirmDate() {
             const selectedDate = document.querySelector('input[type="date"]').value;
             const dateMessage = document.getElementById('date-message');
             const planButton = document.getElementById('plan-button');
             if (selectedDate) {
-                dateMessage.textContent = `Can't wait for our date on ${selectedDate}! 💖`;
+                dateMessage.textContent = `Anh không thể chờ để được gặp em vào ngày ${selectedDate}! 💖`;
                 dateMessage.style.display = 'block';
                 gsap.from(dateMessage, {
                     opacity: 0,
@@ -228,11 +300,11 @@
                     delay: 0.5
                 });
             } else {
-                alert('Please select a date first! 🗓️');
+                alert('Vui lòng chọn ngày trước! 📅');
             }
         }
 
-        // Smooth transition to plan.html
+        // Chuyển trang mượt mà sang plan.html
         document.getElementById('plan-button').addEventListener('click', () => {
             gsap.to('body', {
                 opacity: 0,
